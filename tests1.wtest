@@ -1,0 +1,22 @@
+import empleados.*
+
+describe "empanadas gimenez" {
+
+    test "venta de 500 empanadas de baigorria" {
+        baigorria.vender(500)
+        assert.equals(7500, baigorria.sueldo())
+    }
+    
+    test "vender 500 empanadas despues 300 y verificar que el sueldo de baigorria cambia" {
+        baigorria.vender(500)
+        assert.equals(7500, baigorria.sueldo())
+        baigorria.vender(300)
+        assert.equals(12000, baigorria.sueldo())
+    }
+
+    test "cambiar sueldo de galvan y verificar que el sueldo cambia" {
+        assert.equals(15000, galvan.sueldo())
+        galvan.cambiarSueldo(20000)
+        assert.equals(20000, galvan.sueldo())
+    }
+}
